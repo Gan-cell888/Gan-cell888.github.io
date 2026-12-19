@@ -142,7 +142,7 @@
       "writing.title": "全部文章",
       "writing.desc": "技术笔记 / 读书心得 / 生活随想 / 摄影记录",
       "writing.more": "前往完整博客",
-      "method.index": "05 — 方法",
+      "method.index": "04 — 方法",
       "method.title": "我如何把事做成",
       "method.1t": "听懂问题",
       "method.1d": "先厘清目标读者、成功标准和限制条件。很多项目的失败，其实是问题定义的失败。",
@@ -152,7 +152,7 @@
       "method.3d": "用最小原型或样章获取真实反馈，把「我觉得好」换成「读者/用户觉得有用」。",
       "method.4t": "打磨收口",
       "method.4d": "代码要有评测与文档，文字要有节奏与温度。交付的不只是结果，还有可继续演进的系统。",
-      "contact.index": "06 — 联系",
+      "contact.index": "05 — 联系",
       "contact.title1": "想聊聊？",
       "contact.title2a": "我保持",
       "contact.title2b": "恒温",
@@ -177,7 +177,7 @@
       "form.errEmail": "邮箱格式看起来不太对。",
       "form.ok": "已收到！我会尽快回复你。",
       "form.toastOk": "消息已提交 · 谢谢你的来信",
-      "guestbook.index": "07 — 留言板",
+      "guestbook.index": "06 — 留言板",
       "guestbook.title": "说点什么吧",
       "guestbook.desc":
         '欢迎留下想法、建议，或只是打个招呼。留言基于 <strong>GitHub Discussions</strong>，用 GitHub 账号登录即可参与。',
@@ -282,7 +282,7 @@
       "writing.title": "All posts",
       "writing.desc": "Tech notes / Reading / Life / Photography",
       "writing.more": "Visit the full blog",
-      "method.index": "05 — Method",
+      "method.index": "04 — Method",
       "method.title": "How I get things done",
       "method.1t": "Understand the problem",
       "method.1d":
@@ -296,7 +296,7 @@
       "method.4t": "Finish with care",
       "method.4d":
         "Code needs evals and docs; writing needs rhythm and warmth. Ship systems that can evolve.",
-      "contact.index": "06 — Contact",
+      "contact.index": "05 — Contact",
       "contact.title1": "Want to talk?",
       "contact.title2a": "I stay ",
       "contact.title2b": "warm",
@@ -321,7 +321,7 @@
       "form.errEmail": "That email doesn't look right.",
       "form.ok": "Got it! I'll reply soon.",
       "form.toastOk": "Message sent · thanks for writing",
-      "guestbook.index": "07 — Guestbook",
+      "guestbook.index": "06 — Guestbook",
       "guestbook.title": "Leave a note",
       "guestbook.desc":
         'Thoughts, suggestions, or just a hello. Comments use <strong>GitHub Discussions</strong> — sign in with GitHub.',
@@ -402,6 +402,14 @@
         tags: ["Essays", "Life", "Blog"],
         readTime: "3 min read",
       },
+      "github-pages-deploy": {
+        title: "GitHub Pages Auto-Deploy: From Push to Live in 15 Minutes",
+        description:
+          "GitHub Actions turns publishing into background noise — one push, a two-minute build, machines do the rest",
+        category: "Tech",
+        tags: ["Tech", "GitHub", "Deploy"],
+        readTime: "8 min read",
+      },
     },
   };
 
@@ -459,7 +467,7 @@
 
     // lang toggle label
     var langLabel = document.getElementById("langLabel");
-    if (langLabel) langLabel.textContent = lang === "zh" ? "EN" : "中";
+    if (langLabel) langLabel.textContent = lang === "zh" ? "中" : "EN";
     var langBtn = document.getElementById("langToggle");
     if (langBtn) {
       langBtn.setAttribute(

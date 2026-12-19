@@ -6,7 +6,8 @@
   <meta name="description" content="恒温 — 大模型应用开发者 & 写作者。在武汉，用代码与文字，把复杂的技术写成有温度的故事。" />
   <meta name="theme-color" content="#0A0E14" />
   <title>恒温 · HengWen — 大模型应用开发与写作</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='6' y1='6' x2='58' y2='58' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FF8A65'/%3E%3Cstop offset='50%25' stop-color='%23D4A574'/%3E%3Cstop offset='100%25' stop-color='%235B8DEF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' dominant-baseline='middle' font-family='serif' font-size='34' font-weight='700' fill='%23121820'%3E%E6%81%92%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="assets/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,24 +36,7 @@
   <header class="nav" id="top">
     <a class="nav__logo" href="#top" aria-label="回到顶部">
       <span class="nav__mark" aria-hidden="true">
-        <svg class="logo-mark" viewBox="0 0 64 64" width="38" height="38">
-          <defs>
-            <linearGradient id="logoBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FF8A65"/>
-              <stop offset="50%" stop-color="#D4A574"/>
-              <stop offset="100%" stop-color="#5B8DEF"/>
-            </linearGradient>
-            <linearGradient id="logoInk" x1="18" y1="16" x2="46" y2="50" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#1A2230"/>
-              <stop offset="100%" stop-color="#0C121C"/>
-            </linearGradient>
-          </defs>
-          <rect width="64" height="64" rx="18" fill="url(#logoBg)"/>
-          <rect x="4" y="4" width="56" height="56" rx="15" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
-          <text x="32" y="41" text-anchor="middle" dominant-baseline="middle"
-                font-family="Noto Serif SC, Songti SC, STSong, serif"
-                font-size="32" font-weight="700" fill="url(#logoInk)">恒</text>
-        </svg>
+        <img class="logo-mark" src="assets/logo.png" alt="" width="38" height="38" />
       </span>
       <span class="nav__word">HENGWEN</span>
     </a>
@@ -60,14 +44,13 @@
       <a href="#about"><span data-i18n="nav.about">关于</span></a>
       <a href="#craft"><span data-i18n="nav.craft">能力</span></a>
       <a href="#works"><span data-i18n="nav.works">作品</span></a>
-      <a href="#writing"><span data-i18n="nav.writing">写作</span></a>
       <a href="#method"><span data-i18n="nav.method">方法</span></a>
       <a href="#guestbook"><span data-i18n="nav.guestbook">留言</span></a>
       <a class="nav__cta" href="#contact"><span data-i18n="nav.contact">联系我</span></a>
     </nav>
     <div class="nav__tools">
       <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch to English" title="语言 / Language">
-        <span id="langLabel">EN</span>
+        <span id="langLabel">中</span>
       </button>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明亮模式" aria-pressed="false" title="明暗主题">
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -112,7 +95,7 @@
             <span data-i18n="hero.cta1">浏览作品</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-          <a class="btn btn--ghost" href="#writing" data-i18n="hero.cta2">阅读文章</a>
+          <a class="btn btn--ghost" href="#works" data-i18n="hero.cta2">阅读文章</a>
         </div>
       </div>
       <div class="hero__scroll" aria-hidden="true">
@@ -392,23 +375,20 @@
               <a class="work-card__link" href="#" data-post="graduation">阅读全文 <span>→</span></a>
             </div>
           </article>
-        </div>
-      </div>
-    </section>
 
-    <!-- WRITING -->
-    <section class="section writing" id="writing">
-      <div class="container">
-        <div class="section__head section__head--row">
-          <div>
-            <p class="section__index reveal" data-i18n="writing.index">04 — 写作</p>
-            <h2 class="section__title reveal" data-i18n="writing.title">全部文章</h2>
-          </div>
-          <p class="section__desc reveal" data-i18n="writing.desc">技术笔记 / 读书心得 / 生活随想 / 摄影记录</p>
-        </div>
-
-        <div class="writing__list" id="writingList">
-          <!-- 由 posts-data.js 渲染 -->
+          <article class="work-card reveal" data-cat="tech" data-post="github-pages-deploy" tabindex="0">
+            <div class="work-card__media work-card__media--a">
+              <img class="work-card__cover" src="assets/covers/deploy-15min.jpg" alt="GitHub Pages 自动部署封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">07</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>技术</span><span>部署</span></div>
+              <h3>GitHub Pages 自动部署：从 push 到上线的 15 分钟</h3>
+              <p>用 GitHub Actions 把发布变成背景音——一次 push，两分钟构建，剩下的交给机器</p>
+              <a class="work-card__link" href="#" data-post="github-pages-deploy">阅读全文 <span>→</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -417,7 +397,7 @@
     <section class="section method" id="method">
       <div class="container">
         <div class="section__head">
-          <p class="section__index reveal" data-i18n="method.index">05 — 方法</p>
+          <p class="section__index reveal" data-i18n="method.index">04 — 方法</p>
           <h2 class="section__title reveal" data-i18n="method.title">我如何把事做成</h2>
         </div>
         <ol class="method__steps">
@@ -450,7 +430,7 @@
       <div class="container">
         <div class="contact__panel reveal">
           <div class="contact__left">
-            <p class="section__index" data-i18n="contact.index">06 — 联系</p>
+            <p class="section__index" data-i18n="contact.index">05 — 联系</p>
             <h2 class="section__title">
               <span data-i18n="contact.title1">想聊聊？</span><br />
               <span data-i18n="contact.title2a">我保持</span><span class="text-gradient" data-i18n="contact.title2b">恒温</span><span data-i18n="contact.title2c">在线。</span>
@@ -512,7 +492,7 @@
     <section class="section guestbook" id="guestbook">
       <div class="container">
         <div class="section__head">
-          <p class="section__index reveal" data-i18n="guestbook.index">07 — 留言板</p>
+          <p class="section__index reveal" data-i18n="guestbook.index">06 — 留言板</p>
           <h2 class="section__title reveal" data-i18n="guestbook.title">说点什么吧</h2>
           <p class="section__desc reveal" style="max-width:560px;margin-top:14px;" data-i18n-html="guestbook.desc">
             欢迎留下想法、建议，或只是打个招呼。
@@ -555,24 +535,7 @@
       <div class="footer__brand">
         <div class="nav__logo">
           <span class="nav__mark" aria-hidden="true">
-            <svg class="logo-mark" viewBox="0 0 64 64" width="38" height="38">
-              <defs>
-                <linearGradient id="logoBgF" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FF8A65"/>
-                  <stop offset="50%" stop-color="#D4A574"/>
-                  <stop offset="100%" stop-color="#5B8DEF"/>
-                </linearGradient>
-                <linearGradient id="logoInkF" x1="18" y1="16" x2="46" y2="50" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#1A2230"/>
-                  <stop offset="100%" stop-color="#0C121C"/>
-                </linearGradient>
-              </defs>
-              <rect width="64" height="64" rx="18" fill="url(#logoBgF)"/>
-              <rect x="4" y="4" width="56" height="56" rx="15" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
-              <text x="32" y="41" text-anchor="middle" dominant-baseline="middle"
-                    font-family="Noto Serif SC, Songti SC, STSong, serif"
-                    font-size="32" font-weight="700" fill="url(#logoInkF)">恒</text>
-            </svg>
+            <img class="logo-mark" src="assets/logo.png" alt="" width="38" height="38" />
           </span>
           <span class="nav__word">HENGWEN</span>
         </div>
@@ -582,7 +545,6 @@
         <a href="#about" data-i18n="nav.about">关于</a>
         <a href="#craft" data-i18n="nav.craft">能力</a>
         <a href="#works" data-i18n="nav.works">作品</a>
-        <a href="#writing" data-i18n="nav.writing">写作</a>
         <a href="#guestbook" data-i18n="nav.guestbook">留言</a>
         <a href="#contact" data-i18n="nav.contact">联系</a>
       </div>

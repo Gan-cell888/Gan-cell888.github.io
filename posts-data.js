@@ -199,10 +199,81 @@ window.HENGWEN_POSTS = {
       <p>但即便如此，我们依然会去爱、去建造、去命名、去记住。这大概就是人之为人的意义。</p>
       <p>完。</p>
     `
+  },
+  "github-pages-deploy": {
+    id: "github-pages-deploy",
+    title: "GitHub Pages 自动部署：从 push 到上线的 15 分钟",
+    date: "2026-12-20",
+    category: "技术",
+    tags: ["技术", "GitHub", "部署"],
+    readTime: "8 分钟阅读",
+    description: "用 GitHub Actions 把发布变成背景音——一次 push，两分钟构建，剩下的交给机器",
+    body: `
+      <p>前几天在博客里发现一个错别字，改完之后我只做了一件事：<strong>git push</strong>。然后去接了杯水，回来用手机打开网站，错别字已经不在了。</p>
+      <p>没有登录任何后台，没有点任何「发布」按钮，甚至没有打开电脑上的浏览器确认。<strong>从写下改动到全网生效，中间只有一次 push。</strong></p>
+      <p>这篇文章记录一下，这个博客的自动部署是怎么搭起来的——从 push 到上线，一共 15 分钟。</p>
+      <h3>手动上传的黑暗时代</h3>
+      <p>最早做个人网站的时候，「发布」是一个动词：登录托管后台、点上传、选文件、盯着进度条。有一次只改了一个路径的大小写，整站图片集体 404。</p>
+      <p>手动发布的问题从来不是「慢」，而是<strong>它把一件应该自动的事，变成了一项需要记住的事</strong>。需要记住的事，迟早会出错。</p>
+      <h3>一次 push 之后发生的事</h3>
+      <figure>
+        <img src="assets/posts/deploy-flow.png" alt="部署流水线示意：推送代码、自动触发、拼装产物、上传构建、发布上线" loading="lazy" />
+        <figcaption>部署流水线：每次 push，五步全自动完成</figcaption>
+      </figure>
+      <p>现在的流程简单到没什么可讲：推代码，机器接手。具体一点：</p>
+      <ol>
+        <li><strong>push 到 main</strong>——GitHub 检测到新的提交；</li>
+        <li><strong>Actions 触发工作流</strong>——拉取代码，跑一遍拼装脚本，产出一份干净的发布目录；</li>
+        <li><strong>上传构建产物</strong>——把发布目录打包成交给 GitHub；</li>
+        <li><strong>deploy-pages 发布</strong>——替换线上版本，等 CDN 生效。</li>
+      </ol>
+      <p>全程在 GitHub 的机器上跑，我的电脑只负责「写」和「推」。</p>
+      <h3>两个 job，各司其职</h3>
+      <p>工作流的核心是两个 job：<strong>build 负责把网站拼出来，deploy 负责把它放上线。</strong>分开有两个好处——build 失败了碰不到线上，deploy 失败了可以单独重跑，不用重新构建。</p>
+      <p>整条工作流的配置说白了就三件事：</p>
+      <ul>
+        <li><strong>只让 main 分支触发部署</strong>——合并进主分支的代码才会发布，开发分支随便折腾；</li>
+        <li><strong>保留一个手动触发的入口</strong>——改了工作流文件本身的时候特别好用；</li>
+        <li><strong>填上 GitHub Pages 官方要求的部署环境</strong>——填错了会以一种不太直观的方式报错。</li>
+      </ul>
+      <h3>通行证与排队</h3>
+      <p>工作流的权限声明是一张通行证：读仓库、写 Pages、证明「我就是我」。少任何一样授权，部署都会以一种不太直观的方式失败。</p>
+      <p>排队机制同样重要：<strong>如果上一次部署还没结束，新的部署会排队等待，而不是冲上去把它踩掉。</strong>手滑连续 push 两次的时候，这个设定会救你。</p>
+      <h3>stage-site.sh：发布前的打包</h3>
+      <p>仓库里有脚本、有草稿、有各种开发痕迹，而线上只需要一份干净的站点。所以发布前先「打包」：一个小脚本把页面、样式、脚本和图片复制进一个独立的发布目录，其余的一律不带走。</p>
+      <p>别小看这一步——<strong>它让「仓库长什么样」和「网站长什么样」彻底解耦</strong>。以后想给仓库加工具、加笔记、加实验目录，都不会影响发布出去的内容。</p>
+      <h3>15 分钟都花在哪</h3>
+      <figure>
+        <img src="assets/posts/deploy-timeline.png" alt="一次发布的时间构成：写草稿 5 分钟、自查 3 分钟、push 1 分钟、构建 2 分钟、复看 4 分钟" loading="lazy" />
+        <figcaption>一次发布的 15 分钟构成</figcaption>
+      </figure>
+      <p>说实话，构建本身不到两分钟。那「15 分钟」是哪来的？是我从「想改点什么」到「确认上线」的完整节奏：写一版草稿 5 分钟，通读自查 3 分钟，push 1 分钟，等 Actions 2 分钟，最后用手机再看一眼 4 分钟。</p>
+      <p><strong>机器省下来的时间，我全部用来慢。</strong>发布的动作消失了，发布的心气反而更足——因为改一个错别字的成本，低到不值得犹豫。</p>
+      <h3>踩过的坑</h3>
+      <ul>
+        <li><strong>第一次工作流怎么都不触发</strong>——workflow 文件必须先存在于默认分支，新写的 deploy.yml 要合并进 main 才会开始工作；</li>
+        <li><strong>Pages 设置里的 Source 选错</strong>——要用 GitHub Actions 方式，而不是「Deploy from a branch」；</li>
+        <li><strong>本地没事、线上 404</strong>——Linux 构建对大小写敏感，Windows 上能跑的路径线上不一定认；</li>
+        <li><strong>改完看不到变化</strong>——多半是缓存，强刷新或者等一分钟再看；</li>
+        <li><strong>连续 push 互相覆盖</strong>——就是前面说的排队机制，别把那段配置删了。</li>
+      </ul>
+      <h3>部署失败了怎么办</h3>
+      <figure>
+        <img src="assets/posts/deploy-actions.png" alt="Actions 运行记录示意：build 与 deploy 两个 job 均显示绿色对勾" loading="lazy" />
+        <figcaption>一次成功的运行记录：build 12 秒，deploy 18 秒</figcaption>
+      </figure>
+      <p>Actions 页面会诚实地记录每一步。红叉出现的时候：先看日志里第一个报红的步骤，九成的问题都在那里写明白了；build 失败就改代码，deploy 失败可以直接重跑那一个 job；实在不行，配置里留的手动触发按钮就是后悔药。</p>
+      <p>而且只要你不 push，线上永远停在上一个好版本。<strong>部署失败不会弄坏网站，它只是没能把新的放上去。</strong></p>
+      <blockquote>部署不该是发布流程里的仪式，它应该是背景音。</blockquote>
+      <hr>
+      <p>写完这篇文章的时候，我把它 push 了出去。几分钟后它会出现在你正在读的页面里——这大概就是自动部署最温柔的地方：<strong>它把「发布」还给了「写作」。</strong></p>
+      <p>完。</p>
+    `
   }
 };
 
 window.HENGWEN_POST_ORDER = [
+  "github-pages-deploy",
   "one-hundred-years-of-solitude",
   "graduation",
   "three-body-review",
