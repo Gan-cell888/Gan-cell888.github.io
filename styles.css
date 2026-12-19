@@ -128,9 +128,12 @@ html[data-theme="light"] .nav__links a:hover {
 }
 
 html[data-theme="light"] .nav.is-scrolled {
+  border-bottom-color: rgba(28, 22, 16, 0.08);
+}
+
+html[data-theme="light"] .nav.is-scrolled::before {
   background: rgba(244, 239, 230, 0.94);
   backdrop-filter: blur(16px);
-  border-bottom-color: rgba(28, 22, 16, 0.08);
 }
 
 html[data-theme="light"] .nav {
@@ -555,10 +558,24 @@ body.is-pointer .cursor-glow {
   border-bottom: 1px solid transparent;
 }
 
+/* 毛玻璃背景必须放在伪元素上：backdrop-filter 会让 .nav 成为
+   position:fixed 子元素的包含块，直接放在 .nav 上会导致
+   手机端全屏菜单被压缩在导航条高度内 */
+.nav::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+
 .nav.is-scrolled {
+  border-bottom-color: var(--line);
+}
+
+.nav.is-scrolled::before {
   background: var(--nav-bg);
   backdrop-filter: blur(18px);
-  border-bottom-color: var(--line);
 }
 
 .nav__logo {

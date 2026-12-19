@@ -418,6 +418,14 @@
         tags: ["Books", "Literature", "Lu Yao"],
         readTime: "8 min read",
       },
+      "little-prince-review": {
+        title: "Notes on The Little Prince: Why Grown-Ups Need Fairy Tales",
+        description:
+          "A thin fairy tale read in an hour — it examines not children, but grown-ups who forgot they were children",
+        category: "Books",
+        tags: ["Books", "Literature", "Saint-Exupery"],
+        readTime: "8 min read",
+      },
     },
   };
 
