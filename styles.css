@@ -649,6 +649,7 @@ body.is-pointer .cursor-glow {
   border: 1px solid var(--line);
   background: var(--surface);
   place-items: center;
+  justify-content: center;
   gap: 5px;
   flex-direction: column;
   z-index: 2;

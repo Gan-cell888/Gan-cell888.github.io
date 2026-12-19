@@ -410,6 +410,14 @@
         tags: ["Tech", "GitHub", "Deploy"],
         readTime: "8 min read",
       },
+      "ordinary-world-review": {
+        title: "Notes on Ordinary World: Two Books, Read at Two Ages",
+        description:
+          "The same novels, ten years apart — as a youth it's about leaving ordinariness; as an adult, returning to it",
+        category: "Books",
+        tags: ["Books", "Literature", "Lu Yao"],
+        readTime: "8 min read",
+      },
     },
   };
 
