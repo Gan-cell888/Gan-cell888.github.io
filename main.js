@@ -93,32 +93,15 @@
     });
   }
 
-  /* ---------- Cursor glow (desktop) ---------- */
-  const glow = document.querySelector(".cursor-glow");
-  if (glow && !isTouch && !prefersReduced) {
-    let gx = window.innerWidth / 2;
-    let gy = window.innerHeight / 2;
-    let cx = gx;
-    let cy = gy;
-
-    window.addEventListener(
-      "pointermove",
-      (e) => {
-        gx = e.clientX;
-        gy = e.clientY;
-        document.body.classList.add("is-pointer");
-      },
-      { passive: true }
-    );
-
-    (function loopGlow() {
-      cx += (gx - cx) * 0.12;
-      cy += (gy - cy) * 0.12;
-      glow.style.left = cx + "px";
-      glow.style.top = cy + "px";
-      requestAnimationFrame(loopGlow);
-    })();
-  }
+  /* ---------- Nav pills: 点击后保持加深 ---------- */
+  document.querySelectorAll(".nav__links").forEach((navEl) => {
+    navEl.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navEl.querySelectorAll("a").forEach((a) => a.classList.remove("is-current"));
+        link.classList.add("is-current");
+      });
+    });
+  });
 
   /* ---------- Reveal on scroll ---------- */
   const reveals = Array.from(document.querySelectorAll(".reveal"));
@@ -235,28 +218,35 @@
   }
 
   function localizeWorkCards() {
+    const lang = window.__i18n ? window.__i18n.getLang() : "zh";
     document.querySelectorAll(".work-card[data-post]").forEach((card) => {
       const id = card.getAttribute("data-post");
-      const base = posts[id] || {};
-      const meta = postMeta(id, {
-        title: base.title,
-        description: base.description,
-        category: base.category,
-        tags: base.tags,
-        readTime: base.readTime,
-      });
       const h3 = card.querySelector("h3");
       const p = card.querySelector(".work-card__body > p");
       const link = card.querySelector(".work-card__link");
       const tagEls = card.querySelectorAll(".work-card__tags span");
-      if (h3 && meta.title) h3.textContent = meta.title;
-      if (p && meta.description) p.textContent = meta.description;
+
+      // 缓存默认（中文）文案，切回中文时还原
+      if (h3 && card.dataset.copyTitle === undefined) {
+        card.dataset.copyTitle = h3.textContent;
+        card.dataset.copyDesc = p ? p.textContent : "";
+        card.dataset.copyTags = Array.from(tagEls)
+          .map((el) => el.textContent)
+          .join("|");
+      }
+
       if (link) {
         link.innerHTML = t("works.read") + ' <span>→</span>';
         link.setAttribute("data-post", id);
       }
+
+      // 仅在有语言覆盖时替换卡片文案，默认保留手工排版
+      const override = window.__i18n ? window.__i18n.getPostMeta(id, lang) : null;
+      const zhTags = (card.dataset.copyTags || "").split("|").filter(Boolean);
+      if (h3) h3.textContent = (override && override.title) || card.dataset.copyTitle || "";
+      if (p) p.textContent = (override && override.description) || card.dataset.copyDesc || "";
       if (tagEls.length) {
-        const tags = (meta.tags || [meta.category]).filter(Boolean);
+        const tags = (override && override.tags) || zhTags;
         tagEls.forEach((el, i) => {
           el.textContent = tags[i] || tags[tags.length - 1] || "";
         });
@@ -319,9 +309,11 @@
 
   window.__renderWritingList = renderWritingList;
   renderWritingList();
+  localizeWorkCards();
 
   window.addEventListener("langchange", () => {
     renderWritingList();
+    localizeWorkCards();
   });
 
   /* ---------- Post reader ---------- */
@@ -462,10 +454,20 @@
       const target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
+      // 「首页 / 回到顶部」按钮：直接跳到页面最顶部
+      if (id === "#top") {
+        window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+        return;
+      }
       const top = target.getBoundingClientRect().top + window.scrollY - 80;
       window.scrollTo({ top, behavior: prefersReduced ? "auto" : "smooth" });
     });
   });
+
+  /* ---------- 跨页跳转 #top 时落在页面最顶部 ---------- */
+  if (window.location.hash === "#top") {
+    window.scrollTo({ top: 0 });
+  }
 
   /* ---------- Giscus (GitHub Discussions guestbook) ---------- */
   const giscusMount = document.getElementById("giscusMount");

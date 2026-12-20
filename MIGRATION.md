@@ -1,5 +1,15 @@
 # 项目沿革
 
+## 2026-12 — 多页面改版：拆分作品页与联系页
+
+- 新增 `works.html` 作品页：展示全部作品（读书 / 随笔 / 技术），支持分类筛选与阅读层全文阅读
+- 首页（关于页）作品区改为精选 3 篇（读书 / 随笔 / 技术各一篇）+「查看全部作品」跳转按钮
+- 新增 `contact.html` 联系页：首页第 5 板块（联系）与第 6 板块（留言板）整体迁入，导航栏「联系我」跳转新页
+- 导航栏与页脚移除「留言」按钮及其跳转链接（留言板保留在联系页内，导航不单独设入口）
+- 联系渠道图标改为图片 logo：GitHub 标记（`assets/github-mark.svg`）与站点头像（`assets/logo.png`）
+- i18n 新增作品页 / 联系页的独立页面标题与描述（`meta.title.works` / `meta.title.contact` 等）
+- `scripts/stage-site.sh` 部署拼装纳入 `works.html`、`contact.html`
+
 ## 2026-12 — 移除旧 Astro 博客，仅保留个人品牌站
 
 - 删除 Astro 博客源码、构建配置与依赖（`src/`、`public/`、`dist/`、`astro.config.mjs`、`tsconfig.json`、`package.json` 等）

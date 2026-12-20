@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="「恒温的树洞」全部文字作品：读书笔记、生活随笔与技术思考。" />
+  <meta name="theme-color" content="#0A0E14" />
+  <title>作品 · 恒温 · HengWen — 全部文字作品</title>
+  <link rel="icon" href="assets/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="works" data-title-key="meta.title.works" data-desc-key="meta.desc.works">
+  <div class="noise" aria-hidden="true"></div>
+
+
+  <!-- 温度仪表 -->
+  <aside class="temp-dock" aria-label="色温控制">
+    <button class="temp-dock__btn" id="tempToggle" type="button" aria-pressed="false" title="切换冷暖色温">
+      <span class="temp-dock__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 3v10.5a3.5 3.5 0 1 0 2.5 3.37V3H12z" />
+          <path d="M12 17.5v-4" stroke-linecap="round" />
+        </svg>
+      </span>
+      <span class="temp-dock__label">恒温</span>
+      <span class="temp-dock__meter"><i></i></span>
+    </button>
+    <input type="range" id="tempRange" class="temp-dock__range" min="0" max="100" value="52" aria-label="色温滑杆" />
+  </aside>
+
+  <!-- 导航 -->
+  <header class="nav" id="top">
+    <a class="nav__logo" href="index.html" aria-label="返回首页">
+      <span class="nav__mark" aria-hidden="true">
+        <img class="logo-mark" src="assets/logo.png" alt="" width="38" height="38" />
+      </span>
+      <span class="nav__word">HENGWEN</span>
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="主导航">
+      <a href="index.html#top"><span data-i18n="nav.home">首页</span></a>
+      <a href="index.html#craft"><span data-i18n="nav.craft">能力</span></a>
+      <a href="works.html" aria-current="page"><span data-i18n="nav.works">作品</span></a>
+      <a href="index.html#method"><span data-i18n="nav.method">方法</span></a>
+      <a href="contact.html"><span data-i18n="nav.contact">联系</span></a>
+    </nav>
+    <div class="nav__tools">
+      <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch to English" title="语言 / Language">
+        <span id="langLabel">中</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换明亮模式" aria-pressed="false" title="明暗主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+    </div>
+    <button class="nav__burger" id="navBurger" type="button" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- WORKS PAGE -->
+    <section class="section works page-head" id="works">
+      <div class="container">
+        <div class="section__head">
+          <p class="section__index reveal" data-i18n="worksPage.kicker">作品 · WORKS</p>
+          <h1 class="section__title reveal">
+            <span data-i18n="worksPage.title1">树洞里的</span><span class="text-gradient" data-i18n="worksPage.title2">全部文字作品</span>
+          </h1>
+          <p class="section__desc reveal" style="max-width:560px;margin-top:14px;" data-i18n="worksPage.desc">
+            来自「恒温的树洞」的全部创作：读书笔记、生活随笔与技术思考。
+            点击卡片可阅读全文。
+          </p>
+        </div>
+
+        <div class="works__filters reveal" role="tablist" aria-label="作品筛选">
+          <button class="chip is-active" data-filter="all" type="button" data-i18n="works.all">全部</button>
+          <button class="chip" data-filter="reading" type="button" data-i18n="works.reading">读书</button>
+          <button class="chip" data-filter="essay" type="button" data-i18n="works.essay">随笔</button>
+          <button class="chip" data-filter="tech" type="button" data-i18n="works.tech">技术</button>
+        </div>
+
+        <div class="works__grid" id="worksGrid">
+          <article class="work-card reveal" data-cat="reading" data-post="one-hundred-years-of-solitude" tabindex="0">
+            <div class="work-card__media work-card__media--a">
+              <img class="work-card__cover" src="assets/covers/solitude.jpg" alt="《百年孤独》封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">01</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>读书</span><span>文学</span></div>
+              <h3>《百年孤独》读后感</h3>
+              <p>马尔克斯的《百年孤独》读后感 - 关于孤独、宿命和时间的循环</p>
+              <a class="work-card__link" href="#" data-post="one-hundred-years-of-solitude">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="reading" data-post="three-body-review" tabindex="0">
+            <div class="work-card__media work-card__media--b">
+              <img class="work-card__cover" src="assets/covers/three-body.jpg" alt="《三体》封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">02</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>读书</span><span>科幻</span></div>
+              <h3>《三体》读后感</h3>
+              <p>刘慈欣的《三体》三部曲读后感 - 关于宇宙、文明和人类的渺小与伟大</p>
+              <a class="work-card__link" href="#" data-post="three-body-review">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="reading" data-post="design-of-design" tabindex="0">
+            <div class="work-card__media work-card__media--c">
+              <img class="work-card__cover" src="assets/covers/golden-age.jpg" alt="《黄金时代》封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">03</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>读书</span><span>文学</span></div>
+              <h3>《黄金时代》读后感</h3>
+              <p>王小波的《黄金时代》读后感 - 关于自由、荒诞和诚实面对自己</p>
+              <a class="work-card__link" href="#" data-post="design-of-design">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="tech essay" data-post="best-season" tabindex="0">
+            <div class="work-card__media work-card__media--d">
+              <img class="work-card__cover" src="assets/covers/best-season.jpg" alt="这是最好的季节封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">04</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>随笔</span><span>AI</span></div>
+              <h3>这是最好的季节</h3>
+              <p>AI大模型的涌现，正在让智识本身变得可触碰，技术的红利正在漫过每一个普通人</p>
+              <a class="work-card__link" href="#" data-post="best-season">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="essay" data-post="minimalist-living" tabindex="0">
+            <div class="work-card__media work-card__media--e">
+              <img class="work-card__cover" src="assets/covers/minimal.jpg" alt="极简生活封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">05</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>随笔</span><span>生活</span></div>
+              <h3>关于极简生活的一些想法</h3>
+              <p>从物质、信息到精神层面的极简生活尝试 - 少即是多</p>
+              <a class="work-card__link" href="#" data-post="minimalist-living">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="essay" data-post="graduation" tabindex="0">
+            <div class="work-card__media work-card__media--f">
+              <img class="work-card__cover" src="assets/covers/graduation.jpg" alt="毕业了，然后呢封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">06</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>随笔</span><span>生活</span></div>
+              <h3>毕业了，然后呢</h3>
+              <p>五月漫长得像下不完的雨，六月短得只剩一个转身</p>
+              <a class="work-card__link" href="#" data-post="graduation">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="tech" data-post="github-pages-deploy" tabindex="0">
+            <div class="work-card__media work-card__media--a">
+              <img class="work-card__cover" src="assets/covers/deploy-15min.jpg" alt="GitHub Pages 自动部署封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">07</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>技术</span><span>部署</span></div>
+              <h3>GitHub Pages 自动部署：从 push 到上线的 15 分钟</h3>
+              <p>用 GitHub Actions 把发布变成背景音——一次 push，两分钟构建，剩下的交给机器</p>
+              <a class="work-card__link" href="#" data-post="github-pages-deploy">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="reading" data-post="ordinary-world-review" tabindex="0">
+            <div class="work-card__media work-card__media--b">
+              <img class="work-card__cover" src="assets/covers/ordinary-world.jpg" alt="《平凡的世界》封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">08</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>读书</span><span>文学</span></div>
+              <h3>《平凡的世界》：少年时与成年后读的两本书</h3>
+              <p>同一套书，隔了十年重读——少年时读到的是离开平凡的野心，成年后读到的是回到平凡的勇气</p>
+              <a class="work-card__link" href="#" data-post="ordinary-world-review">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="reading" data-post="little-prince-review" tabindex="0">
+            <div class="work-card__media work-card__media--c">
+              <img class="work-card__cover" src="assets/covers/little-prince.jpg" alt="《小王子》封面意象" width="1600" height="900" loading="lazy" />
+              <div class="work-card__mesh"></div>
+              <span class="work-card__num">09</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__tags"><span>读书</span><span>童话</span></div>
+              <h3>《小王子》：大人为什么需要童话</h3>
+              <p>薄薄一本童话，一小时就能读完——它检查的不是孩子，而是忘了自己曾经是孩子的大人</p>
+              <a class="work-card__link" href="#" data-post="little-prince-review">阅读全文 <span>→</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="works__more reveal">
+          <a class="btn btn--ghost" href="index.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <span data-i18n="works.backHome">返回首页</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <div class="nav__logo">
+          <span class="nav__mark" aria-hidden="true">
+            <img class="logo-mark" src="assets/logo.png" alt="" width="38" height="38" />
+          </span>
+          <span class="nav__word">HENGWEN</span>
+        </div>
+        <p data-i18n="footer.tagline">恒温的树洞 · 用代码搭建，用文字记录。</p>
+      </div>
+      <div class="footer__links">
+        <a href="index.html#top" data-i18n="nav.home">首页</a>
+        <a href="index.html#craft" data-i18n="nav.craft">能力</a>
+        <a href="works.html" data-i18n="nav.works">作品</a>
+        <a href="contact.html" data-i18n="nav.contact">联系</a>
+      </div>
+      <div class="footer__meta">
+        <p data-i18n-year>© <span id="year">2025</span> 恒温 · 武汉</p>
+        <p class="footer__note" data-i18n="footer.note">写代码 / 拍照片 / 看书 / 记录生活</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Post reader -->
+  <div class="reader" id="postReader" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader__backdrop" data-close-reader></div>
+    <div class="reader__panel">
+      <button class="reader__close" type="button" data-close-reader aria-label="关闭">✕</button>
+      <header class="reader__head">
+        <div class="reader__meta">
+          <span class="reader__cat" id="readerCat"></span>
+          <span class="reader__date" id="readerDate"></span>
+          <span class="reader__time" id="readerTime"></span>
+        </div>
+        <h2 id="readerTitle"></h2>
+        <p class="reader__desc" id="readerDesc"></p>
+        <div class="reader__tags" id="readerTags"></div>
+      </header>
+      <article class="reader__body" id="readerBody"></article>
+    </div>
+  </div>
+
+  <script src="posts-data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

@@ -13,21 +13,27 @@
 - 🎛️ **色温控制** — 右侧滑杆实时调节全站冷暖色调
 - 🌗 **明暗主题** — 右上角切换，偏好写入 `localStorage`，并同步 Giscus
 - 🌐 **中英双语** — 右上角 `EN` / `中` 切换，覆盖导航与主要文案
-- 📚 **真实作品** — 读书笔记、生活随笔，支持筛选与全文阅读
-- 💬 **GitHub 留言** — Giscus（GitHub Discussions），失败时提供降级入口
+- 🗂️ **三页站点** — 首页（品牌与精选）/ 作品页（全部作品）/ 联系页（表单与留言板）
+- 📚 **真实作品** — 读书笔记、生活随笔与技术思考，首页精选 3 篇，作品页分类筛选与全文阅读
+- 📮 **联系渠道** — 联系表单（含校验）+ GitHub / 博客渠道（图片 logo）
+- 💬 **GitHub 留言** — Giscus（GitHub Discussions），位于联系页，失败时提供降级入口
 - 📱 **响应式** — 电脑与手机自适应，含移动菜单与触控布局
 - 🎯 **交互** — 作品筛选、卡片 3D 倾斜、磁吸按钮、滚动显现、表单校验
 
 ## 📁 项目结构
 
 ```
-├── index.html          # 页面结构（主入口）
+├── index.html          # 页面结构（主入口，作品区精选 3 篇）
+├── works.html          # 作品页（全部作品，支持分类筛选）
+├── contact.html        # 联系页（联系表单 + 留言板）
 ├── styles.css          # 视觉系统 / 明暗主题 / 响应式
 ├── main.js             # 交互、3D、阅读层、表单、Giscus
 ├── i18n.js             # 明暗主题 + 中英文案
 ├── posts-data.js       # 作品 / 文章数据（作品区、写作区与阅读层）
 ├── assets/
 │   ├── avatar.jpg      # 头像
+│   ├── logo.png        # 站点 logo（导航 / 页脚 / 联系页博客渠道）
+│   ├── github-mark.svg # GitHub 标记（联系页 GitHub 渠道）
 │   └── covers/         # 作品封面
 ├── scripts/
 │   └── stage-site.sh   # 部署前把站点拼装到 site/
@@ -47,9 +53,12 @@ python -m http.server 5173 --bind 127.0.0.1
 ## 📝 内容维护
 
 - 作品区 / 写作区与阅读层的内容都来自 `posts-data.js`，修改或新增文章时更新它即可
-- 新增作品封面放入 `assets/covers/`，在 `index.html` 作品卡片中引用
+- 新增作品封面放入 `assets/covers/`，作品卡片同时维护在 `works.html`（全部作品）与 `index.html`（精选 3 篇）
+- 联系页的渠道链接与 logo 在 `contact.html` 中维护（GitHub 标记 `assets/github-mark.svg`、博客 `assets/logo.png`）
 
 ## 💬 留言板（Giscus）
+
+留言板位于 `contact.html` 联系页内（导航栏不单独设入口）。
 
 1. 在 GitHub 仓库开启 Discussions
 2. 安装 [Giscus App](https://github.com/apps/giscus)

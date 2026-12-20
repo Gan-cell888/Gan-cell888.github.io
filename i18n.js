@@ -62,14 +62,13 @@
       "meta.title": "恒温 · HengWen — 大模型应用开发与写作",
       "meta.desc":
         "恒温 — 大模型应用开发者 & 写作者。在武汉，用代码与文字，把复杂的技术写成有温度的故事。",
-      "nav.about": "关于",
+      "nav.home": "首页",
       "nav.craft": "能力",
       "nav.works": "作品",
       "nav.writing": "写作",
       "nav.blog": "博客",
       "nav.method": "方法",
-      "nav.guestbook": "留言",
-      "nav.contact": "联系我",
+      "nav.contact": "联系",
       "nav.open": "打开菜单",
       "theme.light": "切换明亮模式",
       "theme.dark": "切换暗色模式",
@@ -132,7 +131,20 @@
       "works.index": "03 — 作品",
       "works.title": "树洞里的文字作品",
       "works.desc":
-        "来自「恒温的树洞」的真实创作：读书笔记、生活随笔与技术思考。点击卡片可阅读全文。",
+        "来自「恒温的树洞」的真实创作精选：读书笔记、生活随笔与技术思考。点击卡片可阅读全文，查看全部作品请前往作品页。",
+      "works.viewAll": "查看全部作品",
+      "works.backHome": "返回首页",
+      "worksPage.kicker": "作品 · WORKS",
+      "worksPage.title1": "树洞里的",
+      "worksPage.title2": "全部文字作品",
+      "worksPage.desc":
+        "「恒温的树洞」的全部创作：读书笔记、生活随笔与技术思考。点击卡片可阅读全文。",
+      "meta.title.works": "作品 · 恒温 · HengWen — 全部文字作品",
+      "meta.desc.works":
+        "「恒温的树洞」全部文字作品：读书笔记、生活随笔与技术思考。",
+      "meta.title.contact": "联系 · 恒温 · HengWen — 联系与留言",
+      "meta.desc.contact":
+        "联系恒温：项目合作、写作 / 文案、分享 / 工作坊，或在留言板打个招呼。",
       "works.all": "全部",
       "works.reading": "读书",
       "works.essay": "随笔",
@@ -200,13 +212,12 @@
       "meta.title": "HengWen — LLM Apps & Writing",
       "meta.desc":
         "HengWen — LLM application builder and writer in Wuhan. Turning complex tech into warm stories with code and words.",
-      "nav.about": "About",
+      "nav.home": "Home",
       "nav.craft": "Skills",
       "nav.works": "Works",
       "nav.writing": "Writing",
       "nav.blog": "Blog",
       "nav.method": "Method",
-      "nav.guestbook": "Guestbook",
       "nav.contact": "Contact",
       "nav.open": "Open menu",
       "theme.light": "Switch to light mode",
@@ -272,7 +283,20 @@
       "works.index": "03 — Works",
       "works.title": "Writing from the Den",
       "works.desc":
-        "Real pieces from HengWen's Den: reading notes, life essays, and tech thoughts. Click a card to read.",
+        "A featured selection from HengWen's Den: reading notes, life essays, and tech thoughts. Click a card to read, or visit the Works page for all of them.",
+      "works.viewAll": "View all works",
+      "works.backHome": "Back to home",
+      "worksPage.kicker": "WORKS",
+      "worksPage.title1": "All Writing from the ",
+      "worksPage.title2": "Den",
+      "worksPage.desc":
+        "Everything written in HengWen's Den: reading notes, life essays, and tech thoughts. Click a card to read.",
+      "meta.title.works": "Works · HengWen — All Writing",
+      "meta.desc.works":
+        "All writing from HengWen's Den: reading notes, life essays, and tech thoughts.",
+      "meta.title.contact": "Contact · HengWen — Reach Out & Guestbook",
+      "meta.desc.contact":
+        "Contact HengWen: project collaboration, writing / copy, talks / workshops — or say hi in the guestbook.",
       "works.all": "All",
       "works.reading": "Books",
       "works.essay": "Essays",
@@ -444,9 +468,11 @@
     root.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
 
     // document meta
-    document.title = t("meta.title", lang);
+    var titleKey = document.body.getAttribute("data-title-key") || "meta.title";
+    var descKey = document.body.getAttribute("data-desc-key") || "meta.desc";
+    document.title = t(titleKey, lang);
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute("content", t("meta.desc", lang));
+    if (desc) desc.setAttribute("content", t(descKey, lang));
 
     // text nodes
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
