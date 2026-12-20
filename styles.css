@@ -16,9 +16,9 @@
 
   /* Ink */
   --ink: #f2efe8;
-  --ink-2: rgba(242, 239, 232, 0.72);
-  --ink-3: rgba(242, 239, 232, 0.48);
-  --ink-4: rgba(242, 239, 232, 0.28);
+  --ink-2: rgba(242, 239, 232, 0.78);
+  --ink-3: rgba(242, 239, 232, 0.56);
+  --ink-4: rgba(242, 239, 232, 0.34);
 
   /* Temperature accents — remapped by JS */
   --warm: #ff7a59;
@@ -343,6 +343,7 @@ button {
 }
 
 .section__head {
+  position: relative;
   margin-bottom: clamp(36px, 5vw, 64px);
 }
 
@@ -361,6 +362,17 @@ button {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+/* 编号下的色温渐变细线 */
+.section__index::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--warm), var(--accent), var(--cool));
 }
 
 .section__title {
@@ -680,8 +692,12 @@ button {
   position: absolute;
   inset: -12% -8%;
   z-index: -1;
-  background: radial-gradient(ellipse 55% 60% at 50% 48%, rgba(77, 124, 254, 0.18) 0%, transparent 65%);
+  background:
+    radial-gradient(ellipse 55% 60% at 50% 48%, color-mix(in srgb, var(--accent) 20%, transparent) 0%, transparent 65%),
+    radial-gradient(ellipse 32% 38% at 50% 42%, color-mix(in srgb, var(--accent-glow) 16%, transparent) 0%, transparent 70%);
   filter: blur(12px);
+  transform: translate(var(--gx, 0px), var(--gy, 0px));
+  transition: transform 0.7s ease-out;
   pointer-events: none;
 }
 
@@ -1329,13 +1345,13 @@ button {
   height: 100%;
   object-fit: cover;
   transform: scale(1.02);
-  transition: transform 0.6s var(--ease), filter 0.5s ease;
+  transition: transform 1.2s var(--ease), filter 0.5s ease;
   filter: saturate(0.92) brightness(0.78) contrast(1.05);
   z-index: 0;
 }
 
 .work-card:hover .work-card__cover {
-  transform: scale(1.08);
+  transform: scale(1.06);
   filter: saturate(1.05) brightness(0.88) contrast(1.08);
 }
 
@@ -1394,6 +1410,47 @@ button {
     radial-gradient(circle at 40% 60%, rgba(255, 176, 124, 0.4), transparent 42%),
     radial-gradient(circle at 85% 25%, rgba(100, 210, 255, 0.3), transparent 40%),
     linear-gradient(155deg, #221812, #100c0a);
+}
+
+/* 色温叠色：统一封面色调并随色温联动 */
+.work-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--warm) calc(6% + var(--temp) * 0.12), transparent),
+    transparent 46%,
+    color-mix(in srgb, var(--cool) calc(6% + (100% - var(--temp)) * 0.12), transparent)
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 0.5s ease;
+}
+
+/* 悬停遮罩 */
+.work-card__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(8, 10, 14, 0.5), rgba(8, 10, 14, 0.06) 55%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.work-card:hover .work-card__media::before {
+  opacity: 1;
+}
+
+.work-card:hover .work-card__link {
+  color: var(--accent);
+}
+
+.work-card:hover .work-card__link span {
+  transform: translateX(5px);
 }
 
 .work-card__num {
@@ -2483,5 +2540,141 @@ body.reader-open {
 
   .lang-btn {
     min-width: 52px;
+  }
+}
+
+/* ---------- 排印细节：阅读节奏、换行与数字对齐 ---------- */
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  text-autospace: normal;
+}
+
+main p {
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
+main p + p {
+  margin-top: 1.1em;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+time,
+.reader__meta,
+.stat strong,
+.section__index,
+.work-card__num,
+.post__month {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 暗色主题调优：对比度、图片亮度、辉光阴影 ---------- */
+html[data-theme="dark"] {
+  --shadow-lg: 0 30px 80px color-mix(in srgb, var(--accent) 12%, rgba(0, 0, 0, 0.5));
+}
+
+html[data-theme="dark"] .reader__body img,
+html[data-theme="dark"] .portrait-card__avatar img {
+  filter: brightness(0.9) saturate(0.95);
+}
+
+html[data-theme="dark"] .work-card:hover,
+html[data-theme="dark"] .work-card:focus-visible {
+  box-shadow: 0 28px 60px color-mix(in srgb, var(--accent) 16%, rgba(0, 0, 0, 0.45));
+}
+
+/* ---------- 锚点偏移：固定导航不遮挡目标板块 ---------- */
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+/* ---------- 微交互统一：按压反馈 + 键盘焦点光环 ---------- */
+.btn:active,
+.nav__links a:active,
+.icon-btn:active,
+.chip:active,
+.temp-dock__btn:active,
+.work-card__link:active,
+.reader__close:active {
+  transform: scale(0.97);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  outline-offset: 3px;
+}
+
+/* ---------- 加载与空状态：评论骨架屏、发送成功反馈 ---------- */
+.giscus-loading {
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  background-image: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--ink) 10%, transparent) 50%,
+    transparent 70%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer-sweep 1.8s linear infinite;
+}
+
+@keyframes shimmer-sweep {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
+}
+
+.btn.is-sent {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--green) 55%, var(--accent)), var(--green)) !important;
+  color: var(--btn-primary-ink) !important;
+}
+
+.btn.is-sent::before {
+  content: "✓";
+  display: inline-block;
+  margin-right: 6px;
+  animation: pop 0.45s var(--ease-spring);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.form-note {
+  transition: color 0.3s ease, opacity 0.3s ease;
+}
+
+.form-note:not(:empty) {
+  animation: fadeUp 0.35s var(--ease);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

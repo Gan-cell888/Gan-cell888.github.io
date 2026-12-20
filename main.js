@@ -27,6 +27,7 @@
     if (tempToggle) {
       tempToggle.setAttribute("aria-pressed", v > 55 ? "true" : "false");
     }
+    root.dispatchEvent(new CustomEvent("tempchange", { detail: v }));
   }
 
   if (tempRange) {
@@ -149,20 +150,35 @@
     document.querySelectorAll(".pole").forEach((p) => p.classList.add("is-in"));
   }
 
+  /* ---------- 数字滚动：自动挂载到卡片/步骤编号 ---------- */
+  document.querySelectorAll(".work-card__num, .step__num").forEach((el) => {
+    const txt = (el.textContent || "").trim();
+    if (/^\d+$/.test(txt)) {
+      el.setAttribute("data-count", txt);
+      el.textContent = "0".repeat(txt.length);
+    }
+  });
+
   /* ---------- Counters ---------- */
   const counters = document.querySelectorAll("[data-count]");
   function animateCount(el) {
-    const target = Number(el.getAttribute("data-count") || "0");
+    const raw = el.getAttribute("data-count") || "0";
+    const target = Number(raw);
+    const width = raw.length;
     const duration = 1400;
     const start = performance.now();
     function tick(now) {
       const t = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = String(Math.round(target * eased));
+      el.textContent = String(Math.round(target * eased)).padStart(width, "0");
       if (t < 1) requestAnimationFrame(tick);
-      else el.textContent = String(target);
+      else el.textContent = String(target).padStart(width, "0");
     }
     requestAnimationFrame(tick);
+    // 兜底：rAF 被冻结（后台标签页/无头环境）时也要落到终值
+    setTimeout(() => {
+      el.textContent = String(target).padStart(width, "0");
+    }, duration + 250);
   }
 
   if ("IntersectionObserver" in window) {
@@ -175,9 +191,15 @@
           }
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.2 }
     );
     counters.forEach((c) => countIO.observe(c));
+    // 兜底：长时间未进入视口的计数也要落定
+    setTimeout(() => {
+      counters.forEach((c) => {
+        if (/^0+$/.test(c.textContent || "")) animateCount(c);
+      });
+    }, 3000);
   } else {
     counters.forEach((c) => {
       c.textContent = c.getAttribute("data-count") || "0";
@@ -441,6 +463,15 @@
         formNote.classList.remove("is-error");
         formNote.textContent = t("form.ok");
       }
+      const submitBtn = form.querySelector('button[type="submit"]') || form.querySelector("button");
+      if (submitBtn) {
+        submitBtn.classList.add("is-sent");
+        submitBtn.disabled = true;
+        setTimeout(() => {
+          submitBtn.classList.remove("is-sent");
+          submitBtn.disabled = false;
+        }, 2600);
+      }
       showToast(t("form.toastOk"));
       form.reset();
     });
@@ -467,6 +498,35 @@
   /* ---------- 跨页跳转 #top 时落在页面最顶部 ---------- */
   if (window.location.hash === "#top") {
     window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- Scroll-spy：滚动时高亮当前板块 ---------- */
+  const spyMap = new Map();
+  document.querySelectorAll('.nav__links a[href^="#"]').forEach((a) => {
+    const id = a.getAttribute("href").slice(1);
+    if (id && id !== "top") spyMap.set(id, a);
+  });
+  const spySections = [...spyMap.keys()]
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  if (spySections.length && "IntersectionObserver" in window) {
+    const spyIO = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const link = spyMap.get(entry.target.id);
+          if (!link) return;
+          document.querySelectorAll(".nav__links a.is-current").forEach((a) => {
+            if (a !== link && !a.hasAttribute("aria-current")) {
+              a.classList.remove("is-current");
+            }
+          });
+          link.classList.add("is-current");
+        });
+      },
+      { rootMargin: "-28% 0px -55% 0px" }
+    );
+    spySections.forEach((s) => spyIO.observe(s));
   }
 
   /* ---------- Giscus (GitHub Discussions guestbook) ---------- */
@@ -582,6 +642,46 @@
   });
 
   /* =========================================================
+     Hero — 滚动视差淡出 + 焦点光晕跟随
+     ========================================================= */
+  const heroSection = document.querySelector(".hero");
+  const heroContent = document.querySelector(".hero__content");
+  const heroDecor = document.querySelectorAll(".hero__scroll, .hero__badge");
+
+  if (heroContent && !prefersReduced) {
+    let heroRaf = 0;
+    const onScrollHero = () => {
+      if (heroRaf) return;
+      heroRaf = requestAnimationFrame(() => {
+        heroRaf = 0;
+        const y = window.scrollY;
+        const p = Math.min(y / (window.innerHeight * 0.72), 1);
+        heroContent.style.transform = "translate3d(0," + y * 0.18 + "px,0)";
+        heroContent.style.opacity = String(1 - p * 0.92);
+        heroDecor.forEach((el) => {
+          el.style.opacity = String(Math.max(0, 1 - p * 1.5));
+        });
+      });
+    };
+    window.addEventListener("scroll", onScrollHero, { passive: true });
+    onScrollHero();
+
+    if (heroSection && !isTouch) {
+      heroSection.addEventListener("pointermove", (e) => {
+        const r = heroSection.getBoundingClientRect();
+        const x = ((e.clientX - r.left) / r.width - 0.5) * 48;
+        const y = ((e.clientY - r.top) / r.height - 0.5) * 30;
+        heroContent.style.setProperty("--gx", x.toFixed(1) + "px");
+        heroContent.style.setProperty("--gy", y.toFixed(1) + "px");
+      });
+      heroSection.addEventListener("pointerleave", () => {
+        heroContent.style.setProperty("--gx", "0px");
+        heroContent.style.setProperty("--gy", "0px");
+      });
+    }
+  }
+
+  /* =========================================================
      Three.js hero — floating temperature field
      ========================================================= */
   function initHero() {
@@ -669,6 +769,16 @@
 
     const points = new THREE.Points(geometry, material);
     scene.add(points);
+
+    /* 色温联动：粒子整体色调与冷暖光强随 --temp 变化 */
+    const applyTempToScene = (v) => {
+      const k = Math.max(0, Math.min(100, v)) / 100;
+      material.color.setRGB(0.78 + 0.22 * k, 0.94 - 0.06 * k, 1 - 0.22 * k);
+      key.intensity = 0.9 + 0.9 * k;
+      fill.intensity = 1.5 - 0.8 * k;
+    };
+    applyTempToScene(parseFloat(getComputedStyle(root).getPropertyValue("--temp")) || 52);
+    root.addEventListener("tempchange", (e) => applyTempToScene(e.detail));
 
     // floating orbs (meshes)
     const orbs = [];
@@ -782,12 +892,12 @@
       for (let i = 0; i < count; i++) {
         const i3 = i * 3;
         const s = speeds[i];
-        pos[i3 + 1] += Math.sin(t * s + i * 0.01) * 0.0018;
-        pos[i3] += Math.cos(t * s * 0.7 + i * 0.013) * 0.0012;
+        pos[i3 + 1] += Math.sin(t * s + i * 0.01) * 0.0009;
+        pos[i3] += Math.cos(t * s * 0.7 + i * 0.013) * 0.0006;
       }
       geometry.attributes.position.needsUpdate = true;
-      points.rotation.y = t * 0.03;
-      points.rotation.x = Math.sin(t * 0.12) * 0.08;
+      points.rotation.y = t * 0.018;
+      points.rotation.x = Math.sin(t * 0.12) * 0.05;
 
       // orbs float + update lines
       orbs.forEach((mesh, idx) => {
